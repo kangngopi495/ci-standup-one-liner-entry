@@ -16,6 +16,9 @@ LINE = (
 
 
 def main():
+    # Gate: the entry must be 1-160 characters of non-whitespace text.
+    if not 1 <= len(LINE) <= 160 or not LINE.strip():
+        raise ValueError(f"entry line must be 1-160 chars, got {len(LINE)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
